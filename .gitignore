@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.env
+.env.*
+content/generated/*
+!content/generated/.gitkeep
+content/ready_to_post/*
+!content/ready_to_post/.gitkeep
+content/raw/*
+!content/raw/.gitkeep
+logs/*
+!logs/.gitkeep
+models/piper/voices/
+.DS_Store

@@ -1,0 +1,2 @@
+﻿# Enforce LF for shell scripts (fixes /usr/bin/env^M issues on Linux)
+*.sh text eol=lf

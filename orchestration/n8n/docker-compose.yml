@@ -1,0 +1,29 @@
+﻿version: "3.8"
+
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-1.61.0}
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_HOST=127.0.0.1
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - N8N_TEMPLATES_ENABLED=false
+      # Timezone for Cron node
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Mount your project so Execute Command can run scripts.
+      - /home/devops/projetos/automacao-post:/workspace/automacao-post
+    working_dir: /workspace/automacao-post
+
+volumes:
+  n8n_data:

@@ -1,0 +1,22 @@
+﻿{
+  "duration_seconds": 9,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bg_blur": true,
+  "motion": {
+    "enabled": true,
+    "type": "kenburns",
+    "zoom_step": 0.0008,
+    "zoom_max": 1.08
+  },
+  "text": {
+    "font_size": 64,
+    "font_color": "white",
+    "box": true,
+    "box_color": "black@0.45",
+    "box_border_w": 24,
+    "x": "(w-text_w)/2",
+    "y": "h*0.12"
+  }
+}

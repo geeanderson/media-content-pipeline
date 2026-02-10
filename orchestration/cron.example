@@ -1,0 +1,12 @@
+﻿# Exemplo de crontab (Linux/macOS)
+# Nao faz postagem. Apenas gera conteudo e monta fila ready_to_post.
+# Ajuste o caminho absoluto do projeto e garanta que o LLM local esteja rodando.
+
+# Use bash para permitir source/venv
+SHELL=/bin/bash
+
+# Rode todo dia 08:05, logando em logs/cron.log
+5 8 * * * cd /home/devops/projetos/automacao-post && bash scripts/run_scheduled.sh >> logs/cron.log 2>&1
+
+# Se quiser gerar somente 2x por semana (seg e qui) as 09:10
+# 10 9 * * 1,4 cd /home/devops/projetos/automacao-post && bash scripts/run_scheduled.sh >> logs/cron.log 2>&1
